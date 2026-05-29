@@ -4,12 +4,12 @@ from datetime import date
 import requests
 
 
-# função auxiliar que retorna data atual.
+# Função auxiliar que retorna data atual.
 def dataAtual():
     return date.today()
 
 
-# função auxilair que consome API externa e retorna a resposta obtida.
+# Função auxilair que consome API externa e retorna a resposta obtida.
 def consomeAPI():
     url = r"https://testedefensoriapr.pythonanywhere.com/precos"
 
@@ -36,3 +36,17 @@ def consomeAPI():
             status_code=503,
             detail="Não foi possível conectar com a API."
         )
+
+
+# Implementação da API Rest.
+app = FastAPI(
+    title="API-Desafio.",
+    description="Consumindo dados de uma API externa e adicionando data atual.",
+    version="1.0.0."
+)
+
+
+# Rotas da API:
+@app.get("/")
+def home_page():
+    return {"menssagem": "API está online. Acesse /docs para ver a documentação."}
