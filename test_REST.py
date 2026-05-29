@@ -2,9 +2,11 @@ from fastapi.testclient import TestClient
 from main import app
 
 '''
+
 INSTRUÇÕES GERAIS: 
  - inicie o servidor com "uvicorn main:app --reload" na raiz do projeto.
  - execute os testes com "pytest -v" na raiz do projeto.
+ 
   
 '''
 

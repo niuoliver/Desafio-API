@@ -5,8 +5,10 @@ import requests
 import pprint
 
 '''
+
 INSTRUÇÕES GERAIS: 
  - compile o programa para visuzalizar a o retorno da API externa.
+ 
   
 '''
 

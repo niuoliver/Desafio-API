@@ -4,6 +4,13 @@ from datetime import date
 from typing import Optional
 import requests
 
+'''
+INSTRUÇÕES GERAIS: 
+ - inicie o servidor com "uvicorn main:app --reload" na raiz do projeto.
+ - acesse o link "" para visualizar a home page da API.
+ - acesso o link "/docs" para visualizar a documentação da API. 
+'''
+
 
 # Função auxiliar que retorna data atual.
 def dataAtual():
@@ -59,6 +66,6 @@ def consumirAPI(data_param: Optional[date] = None):
         data_param = dataAtual()
 
     return {
-        "Data e hora de acesso": data_param,
+        "Data de acesso": data_param,
         "Resposta da API": consomeAPI()
     }
