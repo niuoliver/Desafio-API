@@ -1,6 +1,7 @@
 # IMPLEMENTÇÃO DE REST API QUE REALIZA REQUESTS EM UMA API EXTERNA.
 from fastapi import FastAPI, HTTPException
 from datetime import date
+from typing import Optional
 import requests
 
 
@@ -50,3 +51,14 @@ app = FastAPI(
 @app.get("/")
 def home_page():
     return {"menssagem": "API está online. Acesse /docs para ver a documentação."}
+
+
+@app.get("/info-tapetes")
+def consumirAPI(data_param: Optional[date] = None):
+    if data_param == None:
+        data_param = dataAtual()
+
+    return {
+        "Data e hora de acesso": data_param,
+        "Resposta da API": consomeAPI()
+    }
